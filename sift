@@ -1,0 +1,18 @@
+import cv2
+
+sift = cv2.SIFT_create()
+img1 = cv2.imread('book.jpg', 0)
+img2 = cv2.imread('table.jpg', 0)
+
+if img1 is None or img2 is None:
+    raise FileNotFoundError("Images not found.")
+
+kp1, des1 = sift.detectAndCompute(img1, None)
+kp2, des2 = sift.detectAndCompute(img2, None)
+
+matches = sorted(cv2.BFMatcher().match(des1, des2), key=lambda x: x.distance)
+res = cv2.drawMatches(img1, kp1, img2, kp2, matches[:50], None, flags=2)
+
+cv2.imshow('SIFT Matching', res)
+cv2.waitKey(0)
+cv2.destroyAllWindows()
